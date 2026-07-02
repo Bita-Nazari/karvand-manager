@@ -36,7 +36,8 @@ msg = """MENU
 4-Search Karvands By Skills
 5-Edit Karvand
 6-Delete Karvand
-7-Karvands Report"""
+7-Karvands Report
+Enter Your Input : """
 
 
 
@@ -78,11 +79,64 @@ def get_last_id(karvands):
         karvand = karvands[0]
         
         return karvand['id'] + 1
+    
+    
+def get_skill_list(karvands):
+    skill_list = []
+    if len (karvands) == 0 :
+        return skill_list
+    
+    for karvand in karvands:
+        skills  = karvand['skills']
+        for skill in skills:
+            skill_list.append((skill['name']).lower())
+            
+    if len(skill_list) != 0:
+        skill_list = list(set(skill_list))
+        
+    return skill_list
+        
+
+def get_karvand_by_skills(input_skill,karvands):
+    karvand_list = []
+    if len (karvands) == 0 :
+        return karvand_list
+    
+    for karvand in karvands:
+        skills  = karvand['skills']
+        for skill in skills:
+            karvand_skill =(skill['name']).lower()
+            if input_skill == karvand_skill:
+                karvand_list.append(karvand['full_name'])
+            
+    if len(karvand_list) != 0:
+        karvand_list = list(set(karvand_list))
+        
+    return karvand_list
+    
+    
+def print_data(karvand):
+    
+    skills = karvand['skills']
+    skill_lines = []
+    skill_no = 0
+    if len(skills) != 0 :
+        for skill in skills:
+            skill_line =f'skill {skill_no + 1} =  name : {skill["name"]} - level : {skill["level"]} - score : {skill["score"]}'
+            skill_lines.append(skill_line)
+            skill_no += 1   
+    education = karvand['education']
+    degree = education['degree']
+    field = education['field']
+    details = ' | '.join(skill_lines)
+    
+    line = f'nid : {karvand["id"]} \nfull name : {karvand["full_name"]} \nemail : {karvand["email"]} \ncity : {karvand["city"]} \neducation : {field} - {degree}\nskills : {details}'
+    return line
 
 def add_karvand(karvands):
     karvand = {}
     karvand['id'] = get_last_id(karvands)
-    karvand['full_name'] = input(f'Enter Karvand`s FullName :').lower()
+    karvand['full_name'] = input(f'Enter Karvand`s FullName :')
     karvand['email'] = input(f'Enter Karvand`s Email :')
     karvand['city'] = input(f'Enter Karvand`s City :')
     education_dict ={}
@@ -149,7 +203,38 @@ def show_karvands(karvands):
 
     print('\n'.join(lines))
             
-    
+def search_karvand_by_id(karvands):   
+    is_in_format = False
+    while not is_in_format:
+        try:
+            user_input = int(input('Enter Id : '))
+            is_in_format = True
+            is_found = False
+            for karvand in karvands:
+                if karvand['id'] == user_input :
+                    is_found = True
+                    line =print_data(karvand)
+                    print(line)
+            if is_found == False:
+                print(f'Thre is No Karvand With Id {user_input} in DataBase')    
+            
+                
+
+        except:
+            print('Please enter Id in digit format')
+
+def search_karvand_by_skill(karvands):   
+
+    user_input = input('Enter Skill : ').lower()
+    skill_list = get_skill_list(karvands)
+    if user_input not in skill_list:
+        print(f'There is No Karvand With {user_input} Skill in Data')
+        
+    karvand_list = get_karvand_by_skills(user_input,karvands)
+    if len(karvand_list) != 0:
+            print('\n'.join(karvand_list))
+        
+
 
 
 
@@ -169,6 +254,10 @@ while True:
     if user_input == 1 :
         add_karvand(karvands)
         
-    if user_input == 2 :
+    elif user_input == 2 :
         show_karvands(karvands)
+    elif user_input == 3:
+        search_karvand_by_id(karvands)
+    elif user_input == 4:
+        search_karvand_by_skill(karvands)
             
