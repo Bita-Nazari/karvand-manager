@@ -8,7 +8,7 @@
     "karvand": [
         {
             "id": 1,
-            "full_name": "bita nazari",
+            "full_name": "Bita Nazari",
             "email": "bita@gmail.com",
             "city": "Tehran",
             "education": {
@@ -17,31 +17,80 @@
             },
             "skills": [
                 {
-                    "name": "C# .Net",
+                    "name": "c#",
                     "level": "mid level",
-                    "score": 90
+                    "score": 85
+                },
+                {
+                    "name": ".net",
+                    "level": "midlevel",
+                    "score": 80
                 }
             ]
         },
         {
             "id": 2,
-            "full_name": "aida mirzapoor",
-            "email": "aida@gmail.com",
-            "city": "Tehran",
+            "full_name": "Aida Mirzapoor",
+            "email": "Aida@gmail.com",
+            "city": "tehran",
             "education": {
-                "degree": "Bachlor",
+                "degree": "bachlor",
                 "field": "Computer Science"
             },
             "skills": [
                 {
-                    "name": "React",
-                    "level": "mid level",
-                    "score": 90
+                    "name": "react",
+                    "level": "midlevel",
+                    "score": 80
                 },
                 {
-                    "name": "Type Script",
-                    "level": "95",
-                    "score": 95
+                    "name": "Type script",
+                    "level": "mid level",
+                    "score": 75
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "full_name": "tina",
+            "email": "tina@gmail.com",
+            "city": "Mashhad",
+            "education": {
+                "degree": "Bachlor",
+                "field": "IT health"
+            },
+            "skills": [
+                {
+                    "name": "react",
+                    "level": "junior",
+                    "score": 10
+                },
+                {
+                    "name": "sql",
+                    "level": "junior",
+                    "score": 15
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "full_name": "siavash",
+            "email": "siavash@gmail.com",
+            "city": "TeHran",
+            "education": {
+                "degree": "Bachlor",
+                "field": "Engineer"
+            },
+            "skills": [
+                {
+                    "name": "c#",
+                    "level": "junior",
+                    "score": 50
+                },
+                {
+                    "name": ".net",
+                    "level": "junior",
+                    "score": 65
                 }
             ]
         }

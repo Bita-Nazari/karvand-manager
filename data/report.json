@@ -1,0 +1,13 @@
+{
+    "total_karvands": 4,
+    "total_skills": 5,
+    "average_skill_score": 57.5,
+    "cities": [
+        "mashhad",
+        "tehran"
+    ],
+    "unique_skills": [
+        "type script",
+        "sql"
+    ]
+}
