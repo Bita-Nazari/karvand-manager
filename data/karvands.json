@@ -1,0 +1,49 @@
+{
+    "bootkamp": {
+        "bootcamp": {
+            "title": "karvand python",
+            "year": "2026"
+        }
+    },
+    "karvand": [
+        {
+            "id": 1,
+            "full_name": "bita nazari",
+            "email": "bita@gmail.com",
+            "city": "Tehran",
+            "education": {
+                "degree": "Bachlor",
+                "field": "Biology"
+            },
+            "skills": [
+                {
+                    "name": "C# .Net",
+                    "level": "mid level",
+                    "score": 90
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "full_name": "aida mirzapoor",
+            "email": "aida@gmail.com",
+            "city": "Tehran",
+            "education": {
+                "degree": "Bachlor",
+                "field": "Computer Science"
+            },
+            "skills": [
+                {
+                    "name": "React",
+                    "level": "mid level",
+                    "score": 90
+                },
+                {
+                    "name": "Type Script",
+                    "level": "95",
+                    "score": 95
+                }
+            ]
+        }
+    ]
+}
